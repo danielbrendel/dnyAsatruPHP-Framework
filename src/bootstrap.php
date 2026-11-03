@@ -76,11 +76,29 @@ if ((isset($_ENV['SESSION_ENABLE'])) && ($_ENV['SESSION_ENABLE'])) {
         ini_set('session.gc_maxlifetime', $_ENV['SESSION_DURATION']);
     }
 
+    $sessopts = [
+        'cookie_httponly' => true,
+        'cookie_secure' => false,
+        'cookie_samesite' => 'Lax'
+    ];
+
+    if ((isset($_ENV['SESSION_HTTPONLY'])) && (is_bool($_ENV['SESSION_HTTPONLY']))) {
+        $sessopts['cookie_httponly'] = $_ENV['SESSION_HTTPONLY'];
+    }
+
+    if ((isset($_ENV['SESSION_SECURE'])) && (is_bool($_ENV['SESSION_SECURE']))) {
+        $sessopts['cookie_secure'] = $_ENV['SESSION_SECURE'];
+    }
+
+    if ((isset($_ENV['SESSION_SAMESITE'])) && (is_string($_ENV['SESSION_SAMESITE']))) {
+        $sessopts['cookie_samesite'] = $_ENV['SESSION_SAMESITE'];
+    }
+
     if ((isset($_ENV['SESSION_NAME'])) && (is_string($_ENV['SESSION_NAME'])) && (strlen($_ENV['SESSION_NAME']) > 0)) {
         session_name($_ENV['SESSION_NAME']);
     }
 
-    if (!session_start()) {
+    if (!session_start($sessopts)) {
         throw new Exception('Failed to create/continue the session');
     }
 
