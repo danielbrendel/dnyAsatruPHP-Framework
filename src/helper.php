@@ -183,6 +183,11 @@ namespace {
     {
         $port = (($_SERVER['SERVER_PORT'] != HTTP_DEFAULT_PORT) && ($_SERVER['SERVER_PORT'] != HTTPS_DEFAULT_PORT)) ? true : false;
 
+        $appurl = env('APP_URL');
+        if ((is_string($appurl)) && (strlen($appurl) > 0)) {
+            return $appurl . $to;
+        }
+
         return base_url($port) . $to;
     }
 
