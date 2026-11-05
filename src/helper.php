@@ -470,4 +470,19 @@ namespace {
 
         return Transliterator::createFromRules($rules)->transliterate(trim($content));
     }
+
+    /**
+     * Either create an stdClass object from the provided arguments, or return them as given
+     * 
+     * @param mixed ...$arguments
+     * @return mixed
+     */
+    function literal(...$arguments)
+    {
+        if ((count($arguments) === 1) && (array_is_list($arguments))) {
+            return $arguments[0];
+        }
+
+        return (object)$arguments;
+    }
 }
