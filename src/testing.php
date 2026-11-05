@@ -33,6 +33,11 @@ trait RequestTest {
     const REQUEST_PUT = 'PUT';
     const REQUEST_PATCH = 'PATCH';
     const REQUEST_DELETE = 'DELETE';
+    const REQUEST_HEAD = 'HEAD';
+    const REQUEST_OPTIONS = 'OPTIONS';
+    const REQUEST_TRACE = 'TRACE';
+    const REQUEST_QUERY = 'QUERY';
+    const REQUEST_CONNECT = 'CONNECT';
 
     /**
      * Method to simulate a request on a route
