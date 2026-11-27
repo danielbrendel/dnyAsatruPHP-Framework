@@ -97,7 +97,7 @@ namespace Asatru\Commands {
      * This component handles the command arguments
      */
     class Arguments implements \Iterator, \Countable {
-        private $items = array();
+        private $items = [];
         private $position = 0;
 
         /**
@@ -167,13 +167,13 @@ namespace Asatru\Commands {
          * @param array $data optional A key-value paired array containing data to pass to the callback function
          * @return void
          */
-        public function each($callback, array $data = null)
+        public function each($callback, ?array $data = null)
         {
             foreach ($this->items as $ident => $item) {
                 if ($data !== null) {
-                    call_user_func_array($callback, array($ident, $item, $data));
+                    call_user_func_array($callback, [$ident, $item, $data]);
                 } else {
-                    call_user_func_array($callback, array($ident, $item));
+                    call_user_func_array($callback, [$ident, $item]);
                 }
             }
         }
@@ -233,7 +233,7 @@ namespace Asatru\Commands {
      * Command interface
      */
     interface Command {
-        function handle($args);
+        public function handle($args);
     }
 
     /**

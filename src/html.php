@@ -23,7 +23,7 @@ namespace {
          * @param array $attr optional Array of attributes to be rendered
          * @return string
          */
-        public static function renderTag($name, array $attr = array())
+        public static function renderTag($name, array $attr = [])
         {
             $result = '<' . $name;
 

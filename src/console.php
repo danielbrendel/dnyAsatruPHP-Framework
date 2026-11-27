@@ -1179,7 +1179,7 @@ namespace Asatru\Console {
             'DELETE' => "\033[0;31m",
             'HEAD' => "\033[0;36m",
             'OPTIONS' => "\033[0;36m",
-            'ANY' => "\033[0;35m"
+            'ANY' => "\033[0;35m",
         ];
 
         $routes = require(ASATRU_APP_ROOT . $routes_config_file);
@@ -1189,7 +1189,7 @@ namespace Asatru\Console {
             $action = $route[2];
             $name = (isset($route[3]) ? " (\033[3m" . $route[3] . "\033[0m)" : '');
 
-            $color = (isset($method_colors[$method]) ? $method_colors[$method] : $default_color);
+            $color = ($method_colors[$method] ?? $default_color);
 
             echo "[" . $color . strtoupper($method) . $default_color . "] " . $path . " -> \033[0;32m" . $action . "\033[39m" . $name . "\n";
         }
@@ -1378,7 +1378,7 @@ namespace Asatru\Console {
             list_registered_routes();
         } else if ($argv[1] === 'serve') {
             $retval = 0;
-            $port = isset($argv[2]) ? $argv[2] : DEVSERV_DEFAULT_PORT;
+            $port = $argv[2] ?? DEVSERV_DEFAULT_PORT;
             echo "\033[32mLocal development server started at localhost:" . $port . "\033[39m\n";
             system('php -S localhost:' . $port . ' -t public/', $retval);
         } else {

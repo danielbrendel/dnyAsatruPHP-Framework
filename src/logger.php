@@ -25,7 +25,7 @@ namespace Asatru\Logger {
      * This components handles the logging
      */
     class Logger {
-        private $log = array();
+        private $log = [];
 
         /**
          * Instantiate and add initial item
@@ -96,7 +96,7 @@ namespace Asatru\Logger {
          */
         public function clear()
         {
-            $this->log = array();
+            $this->log = [];
 
             $item = ['type' => ASATRU_LOG_HEADER, 'text' => 'Asatru PHP log on ' . date('o-m-j h:i:s a')];
             array_push($this->log, $item);

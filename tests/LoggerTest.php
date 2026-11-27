@@ -31,17 +31,17 @@ final class LoggerTest extends TestCase
         $logger = new Asatru\Logger\Logger();
 
         $method = self::getMethod('getStrType');
-        $result = $method->invokeArgs($logger, array(ASATRU_LOG_HEADER));
+        $result = $method->invokeArgs($logger, [ASATRU_LOG_HEADER]);
         $this->assertEquals('Header', $result);
-        $result = $method->invokeArgs($logger, array(ASATRU_LOG_INFO));
+        $result = $method->invokeArgs($logger, [ASATRU_LOG_INFO]);
         $this->assertEquals('Info', $result);
-        $result = $method->invokeArgs($logger, array(ASATRU_LOG_DEBUG));
+        $result = $method->invokeArgs($logger, [ASATRU_LOG_DEBUG]);
         $this->assertEquals('Debug', $result);
-        $result = $method->invokeArgs($logger, array(ASATRU_LOG_WARNING));
+        $result = $method->invokeArgs($logger, [ASATRU_LOG_WARNING]);
         $this->assertEquals('Warning', $result);
-        $result = $method->invokeArgs($logger, array(ASATRU_LOG_ERROR));
+        $result = $method->invokeArgs($logger, [ASATRU_LOG_ERROR]);
         $this->assertEquals('Error', $result);
-        $result = $method->invokeArgs($logger, array(5));
+        $result = $method->invokeArgs($logger, [5]);
         $this->assertEquals('Unknown', $result);
 
         $logger->add(ASATRU_LOG_INFO, 'TestCase Info');

@@ -185,13 +185,13 @@ final class DatabaseTest extends TestCase
 
     public function testCollection()
     {
-        $arrCollectionData = array('test1' => 'first test', 'test2' => 'second test', 'test3' => array('one' => 'two', 'three' => 'four'));
+        $arrCollectionData = ['test1' => 'first test', 'test2' => 'second test', 'test3' => ['one' => 'two', 'three' => 'four']];
 
-        $coll = new Asatru\Database\Collection(array());
+        $coll = new Asatru\Database\Collection([]);
         $this->addToAssertionCount(1);
         
         $method = self::getMethod('createFromArray');
-        $method->invokeArgs($coll, array($arrCollectionData));
+        $method->invokeArgs($coll, [$arrCollectionData]);
         $this->addToAssertionCount(1);
 
         $this->assertEquals(3, $coll->count());
@@ -201,7 +201,7 @@ final class DatabaseTest extends TestCase
 
         $coll->each(function($ident, $item, $data) {
             $this->assertTrue(array_key_exists($ident, $data['collection_data']));
-        }, array('collection_data' => $arrCollectionData));
+        }, ['collection_data' => $arrCollectionData]);
 
         $this->assertEquals('two', $coll->get('test3')->get('one'));
     }

@@ -47,7 +47,7 @@ trait RequestTest {
      * @param array $data An array containing key-value pair arrays for POST or GET data
      * @return Asatru\Testing\Test The class instance of this test
      */
-    public function request($method, $route, $data = array())
+    public function request($method, $route, $data = [])
     {
         //Get URL from environment
         $server_url = env('APP_URL', 'http://localhost:8000');

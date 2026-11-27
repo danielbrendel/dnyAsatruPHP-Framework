@@ -30,7 +30,7 @@ final class EventsTest extends TestCase
     {
         $evtmgr = new Asatru\Events\EventManager(__DIR__ . '/../../../../app/config/events.php');
         $method = self::getMethod('loadEventConfig');
-        $result = $method->invokeArgs($evtmgr, array(__DIR__ . '/../../../../app/config/events.php'));
+        $result = $method->invokeArgs($evtmgr, [__DIR__ . '/../../../../app/config/events.php']);
         $this->addToAssertionCount(1);
         $evtmgr->raiseEvent('my_event');
     }

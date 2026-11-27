@@ -37,7 +37,7 @@ final class ViewTest extends TestCase
         $vh = new Asatru\View\ViewHandler();
         $vh->setLayout('layout');
         $vh->setYield('yield', 'index');
-        $vh->setVars(array('some_var' => 'value'));
+        $vh->setVars(['some_var' => 'value']);
         $result = $vh->out(true);
         $this->assertTrue(strpos($result, '<meta name="viewport" content="width=device-with, initial-scale=1.0">') !== false);
         $this->assertTrue(strpos($result, 'Example yield file') !== false);
@@ -47,71 +47,71 @@ final class ViewTest extends TestCase
     {
         $method = self::getMethod('replaceCommand');
         $vh = new Asatru\View\ViewHandler();
-        $result = $method->invokeArgs($vh, array('@if ($a == $b)'));
+        $result = $method->invokeArgs($vh, ['@if ($a == $b)']);
         $this->assertEquals('<?php if ($a == $b) { ?>', $result);
-        $result = $method->invokeArgs($vh, array('@elseif ($a != $b)'));
+        $result = $method->invokeArgs($vh, ['@elseif ($a != $b)']);
         $this->assertEquals('<?php } else if ($a != $b) { ?>', $result);
-        $result = $method->invokeArgs($vh, array('@else'));
+        $result = $method->invokeArgs($vh, ['@else']);
         $this->assertEquals('<?php } else { ?>', $result);
-        $result = $method->invokeArgs($vh, array('@endif'));
+        $result = $method->invokeArgs($vh, ['@endif']);
         $this->assertEquals('<?php } ?>', $result);
-        $result = $method->invokeArgs($vh, array('@foreach ($a as $key => $value)'));
+        $result = $method->invokeArgs($vh, ['@foreach ($a as $key => $value)']);
         $this->assertEquals('<?php foreach ($a as $key => $value) { ?>', $result);
-        $result = $method->invokeArgs($vh, array('@for ($i = 0; $i < 10; $i++)'));
+        $result = $method->invokeArgs($vh, ['@for ($i = 0; $i < 10; $i++)']);
         $this->assertEquals('<?php for ($i = 0; $i < 10; $i++) { ?>', $result);
-        $result = $method->invokeArgs($vh, array('@while ($a < 10)'));
+        $result = $method->invokeArgs($vh, ['@while ($a < 10)']);
         $this->assertEquals('<?php while ($a < 10) { ?>', $result);
-        $result = $method->invokeArgs($vh, array('@continue'));
+        $result = $method->invokeArgs($vh, ['@continue']);
         $this->assertEquals('<?php continue; ?>', $result);
-        $result = $method->invokeArgs($vh, array('@do'));
+        $result = $method->invokeArgs($vh, ['@do']);
         $this->assertEquals('<?php do { ?>', $result);
-        $result = $method->invokeArgs($vh, array('@dwhile ($a < 10)'));
+        $result = $method->invokeArgs($vh, ['@dwhile ($a < 10)']);
         $this->assertEquals('<?php } while ($a < 10); ?>', $result);
-        $result = $method->invokeArgs($vh, array('@switch ($a)'));
+        $result = $method->invokeArgs($vh, ['@switch ($a)']);
         $this->assertEquals('<?php switch ($a) { ?>', $result);
-        $result = $method->invokeArgs($vh, array('@case true'));
+        $result = $method->invokeArgs($vh, ['@case true']);
         $this->assertEquals('<?php case true: ?>', $result);
-        $result = $method->invokeArgs($vh, array('@break'));
+        $result = $method->invokeArgs($vh, ['@break']);
         $this->assertEquals('<?php break; ?>', $result);
-        $result = $method->invokeArgs($vh, array('@default'));
+        $result = $method->invokeArgs($vh, ['@default']);
         $this->assertEquals('<?php default: ?>', $result);
-        $result = $method->invokeArgs($vh, array('@endif'));
+        $result = $method->invokeArgs($vh, ['@endif']);
         $this->assertEquals('<?php } ?>', $result);
-        $result = $method->invokeArgs($vh, array('@endforeach'));
+        $result = $method->invokeArgs($vh, ['@endforeach']);
         $this->assertEquals('<?php } ?>', $result);
-        $result = $method->invokeArgs($vh, array('@endfor'));
+        $result = $method->invokeArgs($vh, ['@endfor']);
         $this->assertEquals('<?php } ?>', $result);
-        $result = $method->invokeArgs($vh, array('@endwhile'));
+        $result = $method->invokeArgs($vh, ['@endwhile']);
         $this->assertEquals('<?php } ?>', $result);
-        $result = $method->invokeArgs($vh, array('@endswitch'));
+        $result = $method->invokeArgs($vh, ['@endswitch']);
         $this->assertEquals('<?php } ?>', $result);
         $_SESSION['csrf_token'] = 'TestCase';
-        $result = $method->invokeArgs($vh, array('@csrf'));
+        $result = $method->invokeArgs($vh, ['@csrf']);
         $this->assertEquals('<input type="hidden" name="csrf_token" value="' . $_SESSION['csrf_token'] . '"/>', $result);
-		$result = $method->invokeArgs($vh, array('@method("PATCH")'));
+		$result = $method->invokeArgs($vh, ['@method("PATCH")']);
 		$this->assertEquals('<input type="hidden" name="_method" value="PATCH"/>', $result);
-        $result = $method->invokeArgs($vh, array('@comment From a TestCase'));
+        $result = $method->invokeArgs($vh, ['@comment From a TestCase']);
         $this->assertEquals('<?php /* From a TestCase */ ?>', $result);
-        $result = $method->invokeArgs($vh, array('@include("index.php")'));
+        $result = $method->invokeArgs($vh, ['@include("index.php")']);
         $this->assertTrue(strpos($result, '<div class="outer">') !== false);
         $this->assertTrue(strpos($result, '<?= htmlspecialchars( __(\'app.welcome\') , ENT_QUOTES | ENT_HTML401); ?>') !== false);
-        $result = $method->invokeArgs($vh, array('@isset $a'));
+        $result = $method->invokeArgs($vh, ['@isset $a']);
         $this->assertEquals('<?php if (isset( $a)) { ?>', $result);
-        $result = $method->invokeArgs($vh, array('@isnotset $a'));
+        $result = $method->invokeArgs($vh, ['@isnotset $a']);
         $this->assertEquals('<?php if (!isset( $a)) { ?>', $result);
-        $result = $method->invokeArgs($vh, array('@endset'));
+        $result = $method->invokeArgs($vh, ['@endset']);
         $this->assertEquals('<?php } ?>', $result);
-        $result = $method->invokeArgs($vh, array('@unknowncommand'));
+        $result = $method->invokeArgs($vh, ['@unknowncommand']);
         $this->assertEquals('@unknowncommand', $result);
 
         template_command('test1', function(string $code, array $args){ return '<?php echo "Just a test"; ?>';});
         template_command('test2', function(string $code, array $args){ return str_replace('@test2', '<?php if (gettype', $code) . '==="string") { ?>';});
         $this->addToAssertionCount(2);
 
-        $result = $method->invokeArgs($vh, array('@test1'));
+        $result = $method->invokeArgs($vh, ['@test1']);
         $this->assertEquals('<?php echo "Just a test"; ?>', $result);
 
-        $result = $method->invokeArgs($vh, array('@test2("Hello World!")'));
+        $result = $method->invokeArgs($vh, ['@test2("Hello World!")']);
         $this->assertEquals('<?php if (gettype("Hello World!")==="string") { ?>', $result);
     }
 
@@ -137,7 +137,7 @@ final class ViewTest extends TestCase
 
     public function testJsonHandler()
     {
-        $jh = new Asatru\View\JsonHandler(array('key' => 'value'));
+        $jh = new Asatru\View\JsonHandler(['key' => 'value']);
     
         $result = $jh->out(true);
         $this->assertEquals('{"key":"value"}', $result);
@@ -147,7 +147,7 @@ final class ViewTest extends TestCase
     {
         $code = '<?xml version="1.0" encoding="utf-8"?>' . "\n" . '<data><key>value</key></data>' . "\n";
 
-        $xmlh = new Asatru\View\XmlHandler(array('key' => 'value'));
+        $xmlh = new Asatru\View\XmlHandler(['key' => 'value']);
     
         $result = $xmlh->out(true);
 		

@@ -110,27 +110,27 @@ final class HelperTest extends TestCase
 
     public function testView()
     {
-        $result = view('layout', array(array('yield', 'index')));
+        $result = view('layout', [['yield', 'index']]);
         $this->assertInstanceOf('Asatru\View\ViewHandler', $result);
     }
 	
 	public function testJson()
     {
-        $result = json(array('name' => 'value'));
+        $result = json(['name' => 'value']);
         $this->assertInstanceOf('Asatru\View\JsonHandler', $result);
     }
 	
 	public function testXml()
     {
-        $result = xml(array('name' => 'value'));
+        $result = xml(['name' => 'value']);
         $this->assertInstanceOf('Asatru\View\XmlHandler', $result);
     }
 	
 	public function testCsv()
 	{
-		$result = csv(array(
-			array('one', 'two', 'three', 'four', 'five')
-		));
+		$result = csv([
+			['one', 'two', 'three', 'four', 'five']
+		]);
 		$this->assertInstanceOf('Asatru\View\CsvHandler', $result);
 	}
 	

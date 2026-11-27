@@ -32,7 +32,7 @@ namespace Asatru\View {
 		private $layout = null;
 		private $vars = [];
 
-		private static $customCommands = array();
+		private static $customCommands = [];
 		
 		/**
 		 * Instantiate object
@@ -164,7 +164,7 @@ namespace Asatru\View {
 		 */
 		private static function parseReplacerCommandParams($str)
 		{
-			$result = array();
+			$result = [];
 			
 			if (strlen($str) === 0) {
 				return $result;
@@ -311,7 +311,7 @@ namespace Asatru\View {
 		private function renderCode($code)
 		{
 			//This array will contain all parsed lines
-			$resultCode = array();
+			$resultCode = [];
 			
 			//Split into array with lines
 			$elems = preg_split("/\r\n|\n|\r/", $code);
@@ -436,7 +436,7 @@ namespace Asatru\View {
 	 * This component handles a json result
 	 */
 	class JsonHandler implements ViewInterface {
-		private $content = array();
+		private $content = [];
 
 		/**
 		 * Construct with content
@@ -444,7 +444,7 @@ namespace Asatru\View {
 		 * @param array $content The content to be handled as json
 		 * @return void
 		 */
-		public function __construct($content = array())
+		public function __construct($content = [])
 		{
 			$this->content = $content;
 		}
@@ -473,7 +473,7 @@ namespace Asatru\View {
 	 * This component handles an xml result
 	 */
 	class XmlHandler implements ViewInterface {
-		private $content = array();
+		private $content = [];
 		private $root = '';
 
 		/**
@@ -483,7 +483,7 @@ namespace Asatru\View {
 		 * @param string $root The root element name
 		 * @return void
 		 */
-		public function __construct($content = array(), $root = 'data')
+		public function __construct($content = [], $root = 'data')
 		{
 			$this->content = $content;
 			$this->root = $root;
@@ -522,7 +522,7 @@ namespace Asatru\View {
 		 * @param \SimpleXMLElement &$rootElem Reference to object to be used for encoding
 		 * @return string The xml code
 		 */
-		protected function xml_encode($content = array(), &$rootElem = null)
+		protected function xml_encode($content = [], &$rootElem = null)
 		{
 			if ($rootElem === null) {
 				return null;
@@ -550,7 +550,7 @@ namespace Asatru\View {
 	 * This component handles CSV content
 	 */
 	class CsvHandler implements ViewInterface {
-		private $content = array();
+		private $content = [];
 		private $header = null;
 
 		/**
@@ -560,7 +560,7 @@ namespace Asatru\View {
 		 * @param array $header The header if required
 		 * @return void
 		 */
-		public function __construct($content = array(), array $header = null)
+		public function __construct(array $content = [], ?array $header = null)
 		{
 			$this->content = $content;
 			$this->header = $header;
@@ -592,7 +592,7 @@ namespace Asatru\View {
 		 * @param array $header If header shall be included
 		 * @return mixed
 		 */
-		protected function csv_encode(array $content = array(), array $header = null)
+		protected function csv_encode(array $content = [], ?array $header = null)
 		{
 			$handle = fopen('php://memory', 'w+');
 			if ($handle === false) {

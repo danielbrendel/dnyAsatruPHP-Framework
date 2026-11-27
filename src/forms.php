@@ -24,7 +24,7 @@ namespace {
          * @param array $attr optional Array of attributes to be rendered
          * @return string
          */
-        public static function begin(array $attr = array())
+        public static function begin(array $attr = [])
         {
             return static::renderTag('form', $attr);
         }
@@ -36,7 +36,7 @@ namespace {
          * @param array $attr optional Array of attributes to be rendered
          * @return string
          */
-        public static function putElement($name, array $attr = array())
+        public static function putElement($name, array $attr = [])
         {
             return static::renderTag($name, $attr);
         }

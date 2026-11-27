@@ -32,7 +32,7 @@ final class CommandsTest extends TestCase
         $argc = ($argc ?? 0);
         $cmdmgr = new Asatru\Commands\CustomCommands(__DIR__ . '/../../../../app/config/commands.php', $argv);
         $method = self::getMethod('loadCommandConfig');
-        $result = $method->invokeArgs($cmdmgr, array(__DIR__ . '/../../../../app/config/commands.php'));
+        $result = $method->invokeArgs($cmdmgr, [__DIR__ . '/../../../../app/config/commands.php']);
         $this->addToAssertionCount(1);
         $cmdmgr->handleCommand('test:cmd');
     }

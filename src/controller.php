@@ -118,7 +118,7 @@ class ControllerArg {
 	 */
 	public function arg($id, $fallback = null)
 	{
-		return isset($this->args[$id]) ? $this->args[$id] : $fallback;
+		return $this->args[$id] ?? $fallback;
 	}
 	
 	/**
@@ -185,7 +185,7 @@ class CustomPostValidators {
 	 */
 	public static function load($dir)
 	{
-		static::$validators = array();
+		static::$validators = [];
 
 		if (!is_dir($dir)) {
 			return;
@@ -351,7 +351,7 @@ class OldPostData {
 	public static function store()
 	{
 		if ((isset($_POST)) && (is_array($_POST))) {
-			$_SESSION['asatru_post'] = array();
+			$_SESSION['asatru_post'] = [];
 			foreach ($_POST as $key => $value) {
 				$_SESSION['asatru_post'][$key] = $value;
 			}
@@ -595,13 +595,13 @@ class ControllerHandler {
 
 				if (method_exists($obj, $items[1])) {
 					if (method_exists($obj, 'preDispatch')) {
-						call_user_func(array($obj, 'preDispatch'));
+						call_user_func([$obj, 'preDispatch']);
 					}
 
-					$result = call_user_func(array($obj, $items[1]), $ctrl);
+					$result = call_user_func([$obj, $items[1]], $ctrl);
 
 					if (method_exists($obj, 'postDispatch')) {
-						call_user_func(array($obj, 'postDispatch'));
+						call_user_func([$obj, 'postDispatch']);
 					}
 
 					if ($this->isSynchronizedGetRequest()) {
@@ -632,7 +632,7 @@ class ControllerHandler {
 			$className = ucfirst($items[0]) . 'Controller';
 			$obj = new $className();
 			if (method_exists($obj, $items[1])) {
-				$result = call_user_func(array($obj, $items[1]), $ctrl);
+				$result = call_user_func([$obj, $items[1]], $ctrl);
 			} else {
 				throw new \Exception('Controller handler ' . $items[1]. ' not found');
 			}
@@ -666,7 +666,7 @@ class ControllerHandler {
 			$className = ucfirst($items[0]) . 'Controller';
 			$obj = new $className();
 			if (method_exists($obj, $items[1])) {
-				$result = call_user_func(array($obj, $items[1]), $ctrl);
+				$result = call_user_func([$obj, $items[1]], $ctrl);
 			} else {
 				throw new \Exception('Controller handler ' . $items[1]. ' not found');
 			}

@@ -89,7 +89,7 @@ final class ControllerTest extends TestCase
             'test_number' => 'required|number',
             'test_datetime' => 'required|datetime:d.m.Y',
             'test_regex' => 'required|regex:/^[0-9]*$/im',
-            'test_validator' => 'required|testvalidator:test_validator'
+            'test_validator' => 'required|testvalidator:test_validator',
         ];
         
         $pv = new Asatru\Controller\PostValidator($attribs);
@@ -104,7 +104,7 @@ final class ControllerTest extends TestCase
         $method = self::getMethod('urlMatches');
         $obj = new Asatru\Controller\ControllerHandler(__DIR__ . '/../../../../app/config/routes.php');
         $ctrl = new Asatru\Controller\ControllerArg($url);
-        $result = $method->invokeArgs($obj, array($url, 'GET', '/test/{first}/another/{second}', $ctrl));
+        $result = $method->invokeArgs($obj, [$url, 'GET', '/test/{first}/another/{second}', $ctrl]);
         $this->assertTrue($result);
         $this->assertEquals('var1', $ctrl->arg('first'));
         $this->assertEquals('var2', $ctrl->arg('second'));

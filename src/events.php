@@ -69,7 +69,7 @@ namespace Asatru\Events {
                 require_once ASATRU_APP_ROOT . '/app/events/' . strtolower($this->eventlist[$name]['class']) . '.php';
 
                 $cls = new $this->eventlist[$name]['class'];
-                call_user_func_array(array($cls, $this->eventlist[$name]['method']), array($params));
+                call_user_func_array([$cls, $this->eventlist[$name]['method']], [$params]);
             }
         }
     }

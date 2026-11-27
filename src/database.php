@@ -390,8 +390,8 @@ namespace Asatru\Database {
      * This component represents a database query result collection
      */
     class Collection implements \Iterator, \Countable {
-        private $items = array();
-        private $orig = array();
+        private $items = [];
+        private $orig = [];
         private $position = 0;
 
         /**
@@ -504,13 +504,13 @@ namespace Asatru\Database {
          * @param array $data optional A key-value paired array containing data to pass to the callback function
          * @return void
          */
-        public function each($callback, array $data = null)
+        public function each($callback, ?array $data = null)
         {
             foreach ($this->items as $ident => $item) {
                 if ($data !== null) {
-                    call_user_func_array($callback, array($ident, $item, $data));
+                    call_user_func_array($callback, [$ident, $item, $data]);
                 } else {
-                    call_user_func_array($callback, array($ident, $item));
+                    call_user_func_array($callback, [$ident, $item]);
                 }
             }
         }
@@ -578,9 +578,9 @@ namespace Asatru\Database {
         private static $groupBy = '';
         private static $aggregate = '';
         private static $update = '';
-        private static $insert = array();
+        private static $insert = [];
         private static $getcount = false;
-        private static $params = array();
+        private static $params = [];
 
         /**
          * Create and return current instance
@@ -715,7 +715,7 @@ namespace Asatru\Database {
         {
             $query = 'SELECT * FROM ' . get_called_class() . ' WHERE ' . $key . ' = ?';
 
-            return self::raw($query, array($id));
+            return self::raw($query, [$id]);
         }
 
         /**
@@ -888,7 +888,7 @@ namespace Asatru\Database {
             self::$groupBy = '';
             self::$orderBy = '';
             self::$aggregate = '';
-            self::$params = array();
+            self::$params = [];
             
             return $result->get(0);
         }
@@ -919,7 +919,7 @@ namespace Asatru\Database {
             self::$limit = '';
             self::$aggregate = '';
             self::$getcount = false;
-            self::$params = array();
+            self::$params = [];
 
             return $result;
         }
@@ -951,7 +951,7 @@ namespace Asatru\Database {
             self::$limit = '';
             self::$aggregate = '';
             self::$getcount = false;
-            self::$params = array();
+            self::$params = [];
 
             return $result;
         }
@@ -985,7 +985,7 @@ namespace Asatru\Database {
          */
         public static function insert($ident, $value)
         {
-            $item = array('ident' => $ident, 'value' => $value);
+            $item = ['ident' => $ident, 'value' => $value];
             array_push(self::$insert, $item);
 
             return self::getInstance();
@@ -1004,7 +1004,7 @@ namespace Asatru\Database {
 
                 self::$where = '';
                 self::$update = '';
-                self::$params = array();
+                self::$params = [];
 
                 return $result;
             } else if (count(self::$insert) > 0) {
@@ -1024,8 +1024,8 @@ namespace Asatru\Database {
                 $query = 'INSERT INTO ' . get_called_class() . ' ' . $idents . ' ' . $values;
                 $result = static::raw($query, self::$params);
 
-                self::$insert = array();
-                self::$params = array();
+                self::$insert = [];
+                self::$params = [];
 
                 return $result;
             }
@@ -1045,7 +1045,7 @@ namespace Asatru\Database {
             $result = self::raw($query, self::$params);
 
             self::$where = '';
-            self::$params = array();
+            self::$params = [];
 
             return $result;
         }
@@ -1076,7 +1076,7 @@ namespace Asatru\Database {
         private function loadMigrationList()
         {
             if (!file_exists(ASATRU_APP_ROOT . '/app/migrations/migrations.list')) {
-                return array();
+                return [];
             }
 
             return preg_split('/(\r\n|\n|\r)/', file_get_contents(ASATRU_APP_ROOT . '/app/migrations/migrations.list'));
@@ -1146,7 +1146,7 @@ namespace Asatru\Database {
                                 echo "\033[93mCreating \"{$className}\"\033[39m\n";
                             }
 
-                            $result = call_user_func(array($obj, 'up'));
+                            $result = call_user_func([$obj, 'up']);
                         } else {
                             throw new \Exception('method up() not found in migration ' . $className);
                         }
@@ -1185,7 +1185,7 @@ namespace Asatru\Database {
                             echo "\033[39mDropping \"{$className}\"\033[39m\n";
                         }
 
-                        call_user_func(array($obj, 'down'));
+                        call_user_func([$obj, 'down']);
                     } else {
                         throw new \Exception('method down() not found in migration ' . $className);
                     }

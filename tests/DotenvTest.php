@@ -31,28 +31,28 @@ final class DotenvTest extends TestCase
         $inst = Asatru\Dotenv\DotEnvParser::instance();
 
         $method = self::getMethod('splitItems');
-        $result = $method->invokeArgs($inst, array('test="hello world"'));
+        $result = $method->invokeArgs($inst, ['test="hello world"']);
         $this->assertTrue(isset($result['varname']));
         $this->assertEquals('test', $result['varname']);
         $this->assertTrue(isset($result['varvalue']));
         $this->assertEquals('"hello world"', $result['varvalue']);
 
         $method = self::getMethod('filterString');
-        $result = $method->invokeArgs($inst, array('test="hello world"'));
+        $result = $method->invokeArgs($inst, ['test="hello world"']);
         $this->assertEquals('hello world', $result);
 
         $method = self::getMethod('getAsDataType');
-        $result = $method->invokeArgs($inst, array('"hello world"'));
+        $result = $method->invokeArgs($inst, ['"hello world"']);
         $this->assertEquals('hello world', $result);
-        $result = $method->invokeArgs($inst, array('null'));
+        $result = $method->invokeArgs($inst, ['null']);
         $this->assertEquals(null, $result);
-        $result = $method->invokeArgs($inst, array('true'));
+        $result = $method->invokeArgs($inst, ['true']);
         $this->assertEquals(true, $result);
-        $result = $method->invokeArgs($inst, array('off'));
+        $result = $method->invokeArgs($inst, ['off']);
         $this->assertEquals(false, $result);
-        $result = $method->invokeArgs($inst, array('123'));
+        $result = $method->invokeArgs($inst, ['123']);
         $this->assertEquals(123, $result);
-        $result = $method->invokeArgs($inst, array('3.14'));
+        $result = $method->invokeArgs($inst, ['3.14']);
         $this->assertEquals(3.14, $result);
     }
 

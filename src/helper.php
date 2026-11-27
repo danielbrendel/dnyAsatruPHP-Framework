@@ -246,7 +246,7 @@ namespace {
      * @param array $vars optional Array containing variables passed to the view
      * @return Asatru\View\ViewHandler
      */
-    function view($layout, array $yields, $vars = array())
+    function view($layout, array $yields, $vars = [])
     {
         $viewHandler = new Asatru\View\ViewHandler();
 
@@ -297,7 +297,7 @@ namespace {
      * @param array $header
      * @return Asatru\View\CsvHandler
      */
-    function csv(array $content, array $header = null)
+    function csv(array $content, ?array $header = null)
     {
         return new Asatru\View\CsvHandler($content, $header);
     }
